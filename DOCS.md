@@ -1,12 +1,12 @@
-# Buku Panduan & Dokumentasi Teknis (v2.5)
+# Buku Panduan & Dokumentasi Teknis (v3.0)
 ## Platform Manajemen Rumput Laut - Kopdes Merah Putih
 
-Dokumen ini berisi panduan penggunaan, use case, dan flowchart sistem yang telah disesuaikan dengan fitur keamanan berbasis peran (Role-Based Access Control).
+Dokumen ini berisi panduan penggunaan, use case, dan flowchart sistem yang telah disesuaikan dengan fitur keamanan berbasis peran (Role-Based Access Control) dan integrasi Mobile Android.
 
 ---
 
-### 1. Use Case Diagram (Pembaruan Fitur)
-Diagram ini menunjukkan pemisahan tugas yang tegas antara Petani dan Pengurus.
+### 1. Use Case Diagram (Mobile Ready)
+Diagram ini menunjukkan pemisahan tugas yang tegas antara Petani dan Pengurus, mencakup fitur mobile seperti GPS dan Ekspor File.
 
 ```mermaid
 graph LR
@@ -17,16 +17,16 @@ graph LR
 
     subgraph "Sistem Kopdes Merah Putih"
         UC1([Login & Kelola Profil])
-        UC2([Catat Aktivitas Budidaya])
-        UC3([Lihat Riwayat Pribadi])
-        UC4([Pantau Cuaca & Pasang Surut])
-        UC5([Catat Keuangan Mandiri])
+        UC2([Catat Aktivitas + GPS Lokasi])
+        UC3([Lihat Riwayat & Grafik Pertumbuhan])
+        UC4([Pantau Cuaca & Kondisi Laut])
+        UC5([Catat Keuangan & Laba])
+        UC6([Ekspor Laporan PDF/Excel ke HP])
         
-        UC6([Manajemen Anggota CRUD])
-        UC7([Rekap Produksi Global Excel])
-        UC8([Pantau Keuangan Seluruh Anggota])
-        UC9([Kelola Log & Audit Data])
-        UC10([Pengaturan Master Data])
+        UC7([Manajemen Anggota CRUD])
+        UC8([Rekap Produksi Global Koperasi])
+        UC9([Pantau Keuangan Komunitas])
+        UC10([Kelola Log & Audit Data])
     end
 
     P --- UC1
@@ -34,10 +34,10 @@ graph LR
     P --- UC3
     P --- UC4
     P --- UC5
+    P --- UC6
 
     AD --- UC1
     AD --- UC2
-    AD --- UC6
     AD --- UC7
     AD --- UC8
     AD --- UC9
@@ -71,27 +71,30 @@ flowchart TD
 ### 3. Manual Book (Panduan Pengguna)
 
 #### **A. Untuk Petani (Anggota)**
-1.  **Identitas Otomatis**: Setiap laporan yang Anda buat (di menu **Catat Aktivitas**) akan otomatis tersimpan atas nama Anda. Pastikan nama di profil sudah benar.
-2.  **Mencatat Aktivitas**:
-    *   Gunakan tombol **+** di pojok kanan bawah halaman **Riwayat**.
-    *   Pilih **Petak/Lokasi** yang sesuai dengan lahan Anda.
-3.  **Keuangan Mandiri**: Gunakan menu **Uang & Laba** untuk mencatat arus kas pribadi. Data ini membantu Anda menghitung laba-rugi setiap musim panen.
-4.  **Akses Terbatas**: Anda tidak dapat melihat data anggota lain, menghapus data laporan yang sudah masuk, atau mengubah pengaturan sistem koperasi.
+1.  **Identitas Otomatis**: Setiap laporan budidaya otomatis tersimpan atas nama Anda.
+2.  **Mencatat Aktivitas & GPS**:
+    *   Klik tombol **+** di halaman **Riwayat**.
+    *   Sistem akan meminta izin lokasi. Izinkan agar koordinat GPS petak Anda tersimpan otomatis.
+3.  **Ekspor File di HP**:
+    *   Gunakan tombol **Download PDF/Excel** di halaman Laporan.
+    *   Di Android, file akan tersimpan di folder **Documents** atau **Downloads**.
+4.  **Info Cuaca**: Dashboard menampilkan suhu laut dan prakiraan cuaca dari Open-Meteo untuk membantu Anda merencanakan waktu melaut.
 
 #### **B. Untuk Pengurus (Admin)**
-1.  **Manajemen Anggota**: Gunakan menu **Anggota** untuk menambah atau menghapus petani. Hanya Anda yang memiliki wewenang mengelola akun koperasi.
-2.  **Audit Laporan**:
-    *   Buka **Rekap Koperasi** untuk melihat total produksi dan mengunduh laporan Excel.
-    *   Buka **Kelola Data** untuk memantau atau memperbaiki log aktivitas jika ada kesalahan input.
-3.  **Monitoring Keuangan**: Di menu **Uang & Laba**, Anda dapat melihat laporan keuangan dari seluruh anggota untuk memantau kesejahteraan ekonomi komunitas.
-4.  **Pengaturan Master**: Anda memiliki kendali penuh di menu **Pengaturan** untuk mengubah daftar petak lahan atau jenis kegiatan sesuai kebijakan koperasi.
+1.  **Manajemen Anggota**: Menu **Anggota** untuk registrasi petani baru atau menonaktifkan akun.
+2.  **Analisis Global**:
+    *   **Rekap Koperasi**: Melihat total panen seluruh anggota dalam periode tertentu.
+    *   **Grafik Produksi**: Memantau tren pertumbuhan rumput laut secara kolektif.
+3.  **Audit Data**: Jika ada kesalahan input oleh petani, pengurus dapat memperbaiki data melalui menu **Kelola Log**.
 
 ---
 
-### 4. Spesifikasi Keamanan & Teknologi
-*   **Keamanan**: Implementasi *Route Protection* (Petani tidak bisa mengakses link admin).
-*   **Database**: Firebase Firestore dengan *Composite Index* untuk kecepatan filter data.
-*   **UI/UX**: Desain Glassmorphism yang dioptimalkan untuk visibilitas tinggi di luar ruangan.
+### 4. Panduan Instalasi APK (Android)
+Karena aplikasi ini belum diunggah ke Play Store, ikuti langkah berikut:
+1.  Dapatkan file `app-debug.apk` dari pengurus.
+2.  Buka file tersebut di HP.
+3.  Jika muncul pesan "Blocked by Play Protect", klik **"Install Anyway"** (Tetap Instal).
+4.  Berikan izin **Location** dan **Storage** agar fitur GPS dan Ekspor berfungsi normal.
 
 ---
-*Dokumen ini diperbarui secara otomatis oleh Muhammad as'ad muhibbin akbar untuk proyek Kopdes Merah Putih.*
+*Dokumen ini diperbarui untuk mendukung fitur Mobile Capacitor.*
