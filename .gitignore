@@ -1,0 +1,21 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+
+# Android
+android/local.properties
+android/.gradle
+android/app/build
+android/app/src/main/assets/public
+android/app/src/main/assets/capacitor.config.json
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

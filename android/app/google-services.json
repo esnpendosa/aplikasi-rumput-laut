@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "844147175065",
+    "project_id": "rumput-laut-287c1",
+    "storage_bucket": "rumput-laut-287c1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:844147175065:android:b5c4eb8e3b9db91c049208",
+        "android_client_info": {
+          "package_name": "com.rumputlaut.manajemen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJyfVBB9U0wy9HW67PrJVAersgPXnveyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

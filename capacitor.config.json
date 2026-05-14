@@ -1,0 +1,6 @@
+{
+  "appId": "com.rumputlaut.manajemen",
+  "appName": "Manajemen Rumput Laut",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
