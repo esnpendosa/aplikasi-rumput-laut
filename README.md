@@ -18,13 +18,48 @@ Aplikasi ini mendukung platform Android menggunakan **Capacitor**.
 - **Ekspor Laporan**: Laporan Excel/PDF disimpan langsung ke folder *Documents* perangkat.
 - **Offline Ready**: Akses data tetap lancar di area pesisir.
 
-### Cara Membangun APK:
-1. Pastikan Java JDK 17 dan Android SDK sudah terpasang.
-2. Jalankan script otomatis yang sudah disediakan:
-   ```powershell
-   .\build-apk.bat
+### Cara Membangun APK (Android):
+
+#### 1. Prasyarat Sistem
+Sebelum membangun APK, pastikan perangkat Anda sudah terpasang:
+- **Node.js** (LTS version)
+- **Java JDK 17** (Penting: Harus versi 17 untuk kompatibilitas Gradle)
+- **Android Studio & SDK** (Pastikan *Command Line Tools* juga terpasang)
+
+#### 2. Persiapan Lingkungan (Environment Variables)
+Pastikan variabel berikut sudah dikonfigurasi di sistem Anda:
+- `JAVA_HOME`: Path ke folder JDK 17.
+- `ANDROID_HOME`: Path ke folder Android SDK.
+
+#### 3. Langkah-Langkah Build:
+
+**A. Menggunakan Script Otomatis (Windows)**
+Jalankan file batch berikut untuk proses build satu kali klik:
+```powershell
+.\build-apk.bat
+```
+> [!NOTE]
+> Jika muncul error "Java not found", buka file `build-apk.bat` dan sesuaikan path `JAVA_HOME` dan `ANDROID_HOME` dengan lokasi instalasi di komputer Anda.
+
+**B. Cara Manual (Command Line)**
+Jika Anda ingin menjalankan langkah demi langkah:
+1. **Build Web Assets**:
+   ```bash
+   npm run build
    ```
-3. File APK akan tersedia di: `android\app\build\outputs\apk\debug\app-debug.apk`
+2. **Sinkronisasi Capacitor**:
+   ```bash
+   npx cap sync
+   ```
+3. **Build APK via Gradle**:
+   ```powershell
+   cd android
+   .\gradlew assembleDebug
+   ```
+
+#### 4. Lokasi File APK
+Setelah build selesai, file APK dapat diambil di:
+`android\app\build\outputs\apk\debug\app-debug.apk`
 
 ## 💻 Teknologi
 - **Frontend**: React.js & Vite
