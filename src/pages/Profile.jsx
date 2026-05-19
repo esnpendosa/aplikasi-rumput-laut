@@ -25,31 +25,62 @@ const Profile = ({ user }) => {
       if (auth.currentUser) {
         // Sanitize the email
         const sanitizedUsername = editData.email.trim().toLowerCase().replace(/\s+/g, '');
+        
+        if (!sanitizedUsername) {
+          alert('Username / Email tidak boleh kosong!');
+          setLoading(false);
+          return;
+        }
+
         const targetEmail = sanitizedUsername.includes('@') ? sanitizedUsername : `${sanitizedUsername}@kmp.com`;
+        let emailUpdatedInAuth = false;
+        let authRestricted = false;
 
         // Sync with Firebase Authentication if changed
         if (targetEmail !== auth.currentUser.email) {
           try {
             await updateEmail(auth.currentUser, targetEmail);
+            emailUpdatedInAuth = true;
           } catch (authError) {
+            console.error("Firebase updateEmail error:", authError);
             if (authError.code === 'auth/requires-recent-login') {
               alert('Demi alasan keamanan, silakan Keluar Akun (Logout) lalu masuk kembali sebelum mengubah Username / Email Anda.');
               setLoading(false);
               return;
+            } else if (authError.code === 'auth/email-already-in-use') {
+              alert('Username / Email ini sudah digunakan oleh pengguna lain! Silakan cari nama lain.');
+              setLoading(false);
+              return;
+            } else if (authError.code === 'auth/invalid-email') {
+              alert('Format Username / Email tidak valid!');
+              setLoading(false);
+              return;
+            } else if (authError.code === 'auth/operation-not-allowed') {
+              // Firebase Console membatasi perubahan email langsung pada client
+              authRestricted = true;
+              console.warn("Email change is restricted in Firebase Console settings.");
+            } else {
+              alert(`Gagal mengubah Username di Auth: ${authError.message}`);
+              setLoading(false);
+              return;
             }
-            throw authError;
           }
         }
 
         const updatedData = {
           ...editData,
-          email: targetEmail
+          email: (targetEmail !== auth.currentUser.email && authRestricted) ? auth.currentUser.email : targetEmail
         };
 
         // Simpan data lengkap ke Firestore (lebih fleksibel untuk data besar/foto)
         await updateUserProfile(user.uid, updatedData);
 
-        alert('Profil berhasil diperbarui!');
+        if (authRestricted) {
+          alert('Profil & Biodata berhasil diperbarui!\n\nCatatan: Username login tetap menggunakan yang LAMA karena Firebase Console Anda membatasi perubahan email langsung (Operation Not Allowed).');
+        } else {
+          alert('Profil berhasil diperbarui!');
+        }
+        
         setIsEditModalOpen(false);
         // Refresh untuk memuat data terbaru dari Firestore
         window.location.reload();
@@ -180,7 +211,7 @@ const Profile = ({ user }) => {
                   <div className="space-y-2">
                     <label className="label-small text-gray-400">EMAIL / USERNAME</label>
                     <input
-                      type="email"
+                      type="text"
                       className="w-full bg-gray-50 rounded-2xl px-6 py-4 outline-none font-bold text-[#001e2c]"
                       value={editData.email}
                       onChange={(e) => setEditData({ ...editData, email: e.target.value })}
