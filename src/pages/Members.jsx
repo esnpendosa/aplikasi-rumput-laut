@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { db, auth } from '../firebase';
+import { db, auth, firebaseConfig } from '../firebase';
 import { collection, query, onSnapshot, doc, deleteDoc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { createUserWithEmailAndPassword, updateProfile, signOut } from 'firebase/auth';
+import { initializeApp } from 'firebase/app';
+import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
 
 const Members = ({ onMenuClick, user }) => {
   const [members, setMembers] = useState([]);
@@ -50,17 +51,23 @@ const Members = ({ onMenuClick, user }) => {
     }
 
     setSubmitting(true);
+    let secondaryApp;
     try {
       // Menyamakan logika sanitasi dengan Register.jsx
       const sanitizedUsername = formData.email.trim().toLowerCase().replace(/\s+/g, '');
       const internalEmail = sanitizedUsername.includes('@') ? sanitizedUsername : `${sanitizedUsername}@kmp.com`;
 
-      // CATATAN: Firebase Auth akan otomatis login ke user baru. 
-      // Kita akan membuat dokumen di Firestore saja agar Admin tidak logout.
-      // Jika ingin Auth penuh, admin harus logout dulu atau menggunakan Cloud Functions.
-      // Untuk kemudahan, kita simpan sebagai "User Terdaftar" di database.
-      
-      const newUserId = `manual-${Date.now()}`;
+      // 1. Inisialisasi Firebase App sekunder untuk membuat user baru di Firebase Authentication
+      // Menggunakan nama unik berbasis timestamp agar tidak bentrok dengan inisialisasi sebelumnya
+      const appName = `SecondaryApp-${Date.now()}`;
+      secondaryApp = initializeApp(firebaseConfig, appName);
+      const secondaryAuth = getAuth(secondaryApp);
+
+      // 2. Daftarkan di Firebase Authentication
+      const authResult = await createUserWithEmailAndPassword(secondaryAuth, internalEmail, formData.password);
+      const newUserId = authResult.user.uid;
+
+      // 3. Simpan dokumen profil di Firestore menggunakan UID dari Authentication
       await setDoc(doc(db, "users", newUserId), {
         displayName: formData.displayName,
         email: internalEmail,
@@ -74,9 +81,18 @@ const Members = ({ onMenuClick, user }) => {
       setFormData({ displayName: '', email: '', password: '', role: 'Petani' });
     } catch (error) {
       console.error(error);
-      alert("Gagal menambahkan anggota.");
+      alert(`Gagal menambahkan anggota: ${error.message}`);
+    } finally {
+      // 4. Hapus instance sekunder untuk mencegah memory leak
+      if (secondaryApp) {
+        try {
+          await secondaryApp.delete();
+        } catch (err) {
+          console.warn("Gagal membersihkan secondaryApp:", err);
+        }
+      }
+      setSubmitting(false);
     }
-    setSubmitting(false);
   };
 
   return (

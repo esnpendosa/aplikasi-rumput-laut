@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { auth } from '../firebase';
-import { signOut, updateProfile } from 'firebase/auth';
+import { signOut, updateProfile, updateEmail } from 'firebase/auth';
 import { updateUserProfile } from '../services/userService';
 
 const Profile = ({ user }) => {
@@ -23,8 +23,31 @@ const Profile = ({ user }) => {
     setLoading(true);
     try {
       if (auth.currentUser) {
+        // Sanitize the email
+        const sanitizedUsername = editData.email.trim().toLowerCase().replace(/\s+/g, '');
+        const targetEmail = sanitizedUsername.includes('@') ? sanitizedUsername : `${sanitizedUsername}@kmp.com`;
+
+        // Sync with Firebase Authentication if changed
+        if (targetEmail !== auth.currentUser.email) {
+          try {
+            await updateEmail(auth.currentUser, targetEmail);
+          } catch (authError) {
+            if (authError.code === 'auth/requires-recent-login') {
+              alert('Demi alasan keamanan, silakan Keluar Akun (Logout) lalu masuk kembali sebelum mengubah Username / Email Anda.');
+              setLoading(false);
+              return;
+            }
+            throw authError;
+          }
+        }
+
+        const updatedData = {
+          ...editData,
+          email: targetEmail
+        };
+
         // Simpan data lengkap ke Firestore (lebih fleksibel untuk data besar/foto)
-        await updateUserProfile(user.uid, editData);
+        await updateUserProfile(user.uid, updatedData);
 
         alert('Profil berhasil diperbarui!');
         setIsEditModalOpen(false);

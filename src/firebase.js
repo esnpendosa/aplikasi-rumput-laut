@@ -3,7 +3,7 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth, setPersistence, browserLocalPersistence } from "firebase/auth";
 
 // Real Firebase config from user's google-services.json
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyDJyfVBB9U0wy9HW67PrJVAersgPXnveyo",
   authDomain: "rumput-laut-287c1.firebaseapp.com",
   projectId: "rumput-laut-287c1",
