@@ -4,11 +4,31 @@ echo   BUILD APK - Manajemen Rumput Laut
 echo ============================================
 echo.
 
-:: Set Java & Android SDK paths
-set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"
-set "ANDROID_HOME=C:\Android"
-set "ANDROID_SDK_ROOT=C:\Android"
-set "PATH=%JAVA_HOME%\bin;C:\Android\cmdline-tools\latest\bin;C:\Android\platform-tools;%PATH%"
+:: Smart Java Home Resolution
+if "%JAVA_HOME%"=="" (
+    if exist "C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot" (
+        set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"
+    ) else if exist "C:\Program Files\Android\Android Studio\jbr" (
+        set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
+    ) else if exist "C:\Program Files\Java\jdk-17" (
+        set "JAVA_HOME=C:\Program Files\Java\jdk-17"
+    )
+)
+
+:: Smart Android SDK Resolution
+if "%ANDROID_HOME%"=="" (
+    if exist "C:\Android" (
+        set "ANDROID_HOME=C:\Android"
+        set "ANDROID_SDK_ROOT=C:\Android"
+    ) else if exist "%LOCALAPPDATA%\Android\Sdk" (
+        set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
+        set "ANDROID_SDK_ROOT=%LOCALAPPDATA%\Android\Sdk"
+    )
+)
+
+:: Add resolved paths to the Environment PATH
+if not "%JAVA_HOME%"=="" set "PATH=%JAVA_HOME%\bin;%PATH%"
+if not "%ANDROID_HOME%"=="" set "PATH=%ANDROID_HOME%\cmdline-tools\latest\bin;%ANDROID_HOME%\platform-tools;%PATH%"
 
 echo [1/4] Checking Java...
 java -version
