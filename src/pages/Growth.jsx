@@ -39,6 +39,8 @@ const Growth = ({ onMenuClick, user }) => {
 
           snapshot.forEach(doc => {
             const data = doc.data();
+            if (data.logType === 'Sales') return; // Skip sales logs from growth statistics
+
             const w = parseFloat(data.weight);
             const l = parseFloat(data.length);
             

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db, auth } from '../firebase';
-import { collection, addDoc, serverTimestamp, doc, getDoc } from 'firebase/firestore';
+import { collection, addDoc, serverTimestamp, doc, getDoc, query, orderBy, onSnapshot } from 'firebase/firestore';
 
 const AddRecord = () => {
   const navigate = useNavigate();
@@ -11,6 +11,7 @@ const AddRecord = () => {
   const [healthStatus, setHealthStatus] = useState('Subur');
   const [availableSectors, setAvailableSectors] = useState(['A1', 'A2', 'A3', 'B1']);
   const [availableActivities, setAvailableActivities] = useState(['Cek Rumput', 'Pembersihan', 'Penimbangan', 'Panen']);
+  const [currentStock, setCurrentStock] = useState(0);
   
   const [formData, setFormData] = useState({
     weight: '',
@@ -46,6 +47,25 @@ const AddRecord = () => {
     fetchConfig();
   }, []);
 
+  useEffect(() => {
+    const q = query(collection(db, "growth_logs"), orderBy("createdAt", "asc"));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      let runningTotalKg = 0;
+      let salesTotalKg = 0;
+      snapshot.forEach(doc => {
+        const log = doc.data();
+        if (log.logType !== 'Sales') {
+          const sisaKg = (parseFloat(log.weight) || 0) - (parseFloat(log.potongan) || 0);
+          runningTotalKg += sisaKg;
+        } else {
+          salesTotalKg += parseFloat(log.salesKg) || 0;
+        }
+      });
+      setCurrentStock(runningTotalKg - salesTotalKg);
+    });
+    return () => unsubscribe();
+  }, []);
+
   const formatRupiah = (number) => {
     if (!number) return '';
     return new Intl.NumberFormat('id-ID').format(number);
@@ -61,6 +81,35 @@ const AddRecord = () => {
     if(!formData.weight && formData.logType === 'Harvest') {
         alert('Harap isi data pengukuran utama.');
         return;
+    }
+
+    if (formData.logType === 'Harvest') {
+      const weightNum = parseFloat(formData.weight) || 0;
+      const potonganNum = parseFloat(formData.potongan) || 0;
+      const sakNum = parseFloat(formData.sak) || 0;
+
+      if (weightNum < 0 || potonganNum < 0 || sakNum < 0) {
+        alert('Berat, potongan, dan sak tidak boleh bernilai negatif!');
+        return;
+      }
+      if (potonganNum > weightNum) {
+        alert('Potongan tidak boleh lebih besar dari berat!');
+        return;
+      }
+    }
+
+    if (formData.logType === 'Sales') {
+      const salesKgNum = parseFloat(formData.salesKg) || 0;
+      const salesPriceNum = parseFloat(formData.salesPrice) || 0;
+
+      if (salesKgNum < 0 || salesPriceNum < 0) {
+        alert('Volume penjualan dan harga tidak boleh bernilai negatif!');
+        return;
+      }
+      if (salesKgNum > currentStock) {
+        alert(`Gagal menyimpan! Volume penjualan (${salesKgNum} KG) melebihi stok yang ada di gudang (${currentStock} KG).`);
+        return;
+      }
     }
     setLoading(true);
     try {
@@ -235,6 +284,10 @@ const AddRecord = () => {
             </>
           ) : (
             <div className="md-card !p-8 space-y-8">
+               <div className="bg-[#e6f4ea] p-6 rounded-3xl mb-4 border border-[#006d3d]/10">
+                  <p className="text-xs font-bold text-[#001e2c] uppercase mb-1">Stok Gudang Saat Ini</p>
+                  <p className="text-2xl font-black text-[#006d3d]">{currentStock.toLocaleString('id-ID')} KG</p>
+               </div>
                <div className="space-y-2">
                  <label className="label-medium text-gray-400 block">TOTAL TERJUAL (KG)</label>
                  <input 

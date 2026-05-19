@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
+import { getAuth, setPersistence, browserLocalPersistence } from "firebase/auth";
 
 // Real Firebase config from user's google-services.json
 const firebaseConfig = {
@@ -15,4 +15,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
 export const auth = getAuth(app);
+
+// Explicitly set browser local persistence for robust session management
+setPersistence(auth, browserLocalPersistence).catch((err) => {
+  console.warn("Firebase Auth persistence error:", err);
+});
+
 export default app;

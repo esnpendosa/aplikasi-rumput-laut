@@ -59,13 +59,18 @@ const Dashboard = ({ user, onMenuClick }) => {
   useEffect(() => {
     if (auth.currentUser) {
       const q = user?.role === 'Pengurus' 
-        ? query(collection(db, "growth_logs"), orderBy("createdAt", "desc"), limit(1))
-        : query(collection(db, "growth_logs"), where("userId", "==", auth.currentUser.uid), orderBy("createdAt", "desc"), limit(1));
+        ? query(collection(db, "growth_logs"), orderBy("createdAt", "desc"))
+        : query(collection(db, "growth_logs"), where("userId", "==", auth.currentUser.uid), orderBy("createdAt", "desc"));
 
       const unsub = onSnapshot(q, (snap) => {
         if (!snap.empty) {
-          const d = snap.docs[0].data();
-          setStats({ weight: d.weight || 0, count: snap.size });
+          const list = snap.docs.map(doc => doc.data());
+          // Find the last actual harvest record (not Sales) to display its weight
+          const lastHarvest = list.find(d => d.logType !== 'Sales');
+          const lastWeight = lastHarvest ? (lastHarvest.weight || 0) : 0;
+          setStats({ weight: lastWeight, count: snap.size });
+        } else {
+          setStats({ weight: 0, count: 0 });
         }
       });
       return () => unsub();

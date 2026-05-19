@@ -54,8 +54,14 @@ const Profile = ({ user }) => {
 
   const handleLogout = async () => {
     if (window.confirm('Apakah Anda yakin ingin keluar?')) {
-      await signOut(auth);
-      navigate('/login');
+      try {
+        await signOut(auth);
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = '/login';
+      } catch (error) {
+        console.error("Logout error:", error);
+      }
     }
   };
 

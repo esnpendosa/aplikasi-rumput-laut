@@ -8,6 +8,16 @@ const rp = (v) => new Intl.NumberFormat('id-ID').format(v || 0);
 
 const saveFileNative = async (filename, base64Data) => {
   try {
+    // Check and request storage permissions first on Android
+    const status = await Filesystem.checkPermissions();
+    if (status.publicStorage !== 'granted') {
+      const req = await Filesystem.requestPermissions();
+      if (req.publicStorage !== 'granted') {
+        alert('Izin penyimpanan ditolak. Tidak dapat menyimpan file.');
+        return;
+      }
+    }
+
     const result = await Filesystem.writeFile({
       path: filename,
       data: base64Data,

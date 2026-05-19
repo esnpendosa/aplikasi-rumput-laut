@@ -4,7 +4,7 @@ import { db, auth } from '../firebase';
 import { collection, query, onSnapshot, doc, deleteDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { createUserWithEmailAndPassword, updateProfile, signOut } from 'firebase/auth';
 
-const Members = ({ onMenuClick }) => {
+const Members = ({ onMenuClick, user }) => {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);

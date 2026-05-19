@@ -39,12 +39,18 @@ const ManageLogs = ({ onMenuClick }) => {
   };
 
   const handleSave = async () => {
+    const weightNum = Number(editData.weight);
+    const lengthNum = Number(editData.length);
+    if (weightNum < 0 || lengthNum < 0) {
+      alert("Berat dan panjang tidak boleh bernilai negatif!");
+      return;
+    }
     try {
       const logRef = doc(db, "growth_logs", selectedLog.id);
       await updateDoc(logRef, {
         sector: editData.sector,
-        weight: Number(editData.weight),
-        length: Number(editData.length),
+        weight: weightNum,
+        length: lengthNum,
         health: editData.health,
         note: editData.note
       });

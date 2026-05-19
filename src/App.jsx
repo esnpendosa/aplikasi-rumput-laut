@@ -26,9 +26,15 @@ const Drawer = ({ isOpen, onClose, user }) => {
   const navigate = useNavigate();
   
   const handleLogout = async () => {
-    await signOut(auth);
-    onClose();
-    navigate('/login');
+    try {
+      await signOut(auth);
+      onClose();
+      localStorage.clear();
+      sessionStorage.clear();
+      window.location.href = '/login';
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
   };
 
   const menuItems = [
