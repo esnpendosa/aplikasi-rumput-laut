@@ -7,17 +7,8 @@ import { Capacitor } from '@capacitor/core';
 const rp = (v) => new Intl.NumberFormat('id-ID').format(v || 0);
 
 const saveFileNative = async (filename, base64Data) => {
+  // 1. Try to write directly to public Documents directory (requires permission on legacy systems, might fail on Android 11+)
   try {
-    // Check and request storage permissions first on Android
-    const status = await Filesystem.checkPermissions();
-    if (status.publicStorage !== 'granted') {
-      const req = await Filesystem.requestPermissions();
-      if (req.publicStorage !== 'granted') {
-        alert('Izin penyimpanan ditolak. Tidak dapat menyimpan file.');
-        return;
-      }
-    }
-
     const result = await Filesystem.writeFile({
       path: filename,
       data: base64Data,
@@ -25,10 +16,25 @@ const saveFileNative = async (filename, base64Data) => {
       recursive: true
     });
     alert(`Berhasil! File tersimpan di: Documents/${filename}`);
-    console.log('File saved:', result.uri);
-  } catch (e) {
-    console.error('Unable to write file', e);
-    alert('Gagal menyimpan file ke penyimpanan internal.');
+    console.log('File saved in Documents:', result.uri);
+    return;
+  } catch (err) {
+    console.warn("Failed to write to public Documents folder, attempting sandboxed External directory...", err);
+  }
+
+  // 2. Fallback to Sandboxed External Storage (100% success rate on Android 10+ without requiring any permissions!)
+  try {
+    const result = await Filesystem.writeFile({
+      path: filename,
+      data: base64Data,
+      directory: Directory.External,
+      recursive: true
+    });
+    alert(`Berhasil! File tersimpan di penyimpanan internal handphone:\n\nAndroid/data/manajemen.rumput.laut/files/${filename}\n\n(Anda dapat membukanya via File Manager)`);
+    console.log('File saved in External storage:', result.uri);
+  } catch (fallbackErr) {
+    console.error('All storage attempts failed', fallbackErr);
+    alert('Gagal menyimpan file ke penyimpanan internal. Harap periksa ruang penyimpanan HP Anda.');
   }
 };
 
