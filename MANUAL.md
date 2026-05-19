@@ -189,35 +189,42 @@ Sesi login Anda dirancang untuk terus aktif demi mempermudah akses cepat harian.
 ![Layar Detail Prakiraan Cuaca dan Tinggi Gelombang](docs/images/weather.png)
 
 #### 3.2.5. Mencatat Laporan Lapangan Baru (Harvest & Sales)
-Tekan tombol bulat berlogo **( + )** di bagian bawah tengah layar untuk membuka form Laporan Lapangan.
+Formulir Laporan Lapangan digunakan untuk mencatat semua aktivitas budidaya seperti panen rumput laut maupun pencatatan transaksi penjualan ke pihak luar.
 
-##### A. Jika Mencatat Hasil Panen / Timbangan Baru (Harvest):
-1.  Pilih jenis laporan: **PANEN / HASIL**.
-2.  Pilih **Aktivitas** (misal: *Panen*, *Penimbangan*, atau *Cek Rumput*).
-3.  Pilih **Sektor** lahan asal rumput laut (misal: *A1*, *A2*, dst).
-4.  Masukkan **Nama Pekerja** yang memanen, dan **Nama Pandego** yang mengawasi.
-5.  Pilih **Tipe Tambak**:
-    *   **SEWA**: Jika rumput laut ditanam di lahan sewa milik koperasi.
-    *   **MILIK**: Jika rumput laut ditanam di lahan pribadi/mandiri.
-6.  Masukkan **Jumlah Sak** (Karung).
-7.  Masukkan **Berat (KG)** timbangan kotor rumput laut kering. **Aturan Validasi**: Angka tidak boleh bernilai negatif (kurang dari 0).
-8.  Masukkan **Potongan (KG)** (potongan air/lumpur/sampah).
+##### LANGKAH-LANGKAH PENGISIAN FORMULIR:
+
+##### A. Cara Mencatat Hasil Panen / Timbangan Baru (Harvest):
+Langkah ini dilakukan untuk mencatat berat hasil timbangan rumput laut basah/kering yang baru masuk dari tambak:
+1.  **Buka Formulir**: Tekan tombol bulat berlogo **( + )** berwarna biru di bagian bawah tengah layar Anda. Jendela formulir input akan bergeser naik dari bawah.
+2.  **Pilih Tipe Laporan**: Klik opsi **PANEN / HASIL** pada pilihan teratas.
+3.  **Pilih Jenis Aktivitas**: Klik kolom pilihan aktivitas, pilih salah satu (misal: *Panen*, *Penimbangan*, atau *Cek Rumput*).
+4.  **Pilih Sektor Lahan**: Klik kolom Sektor, pilih kode perairan asal rumput laut Anda (misal: *A1*, *A2*, dst).
+5.  **Ketik Nama Personel**:
+    *   Ketik nama pemotong/pembudidaya pada kolom **Nama Pekerja**.
+    *   Ketik nama penanggung jawab lapangan pada kolom **Nama Pandego**.
+6.  **Pilih Kepemilikan Tambak**: Klik tombol **SEWA** jika lahan tersebut milik sewa koperasi, atau klik tombol **MILIK** jika lahan tersebut milik mandiri Anda sendiri.
+7.  **Isi Jumlah Karung**: Ketik angka jumlah karung rumput laut pada kolom **Jumlah Sak** (karung).
+8.  **Isi Timbangan Berat**: Ketik angka berat timbangan kotor rumput laut Anda pada kolom **Berat (KG)**. *Aturan Validasi: Angka harus lebih dari 0.*
+9.  **Isi Potongan Air/Penyusutan**: Ketik angka potongan penyusutan air/lumpur/sampah pada kolom **Potongan (KG)**.
     *   > [!IMPORTANT]
         > **ATURAN VALIDASI MUTLAK**: Nilai potongan **TIDAK BOLEH** lebih besar dari nilai berat panen. Jika dilanggar, aplikasi akan memunculkan peringatan **"Potongan tidak boleh lebih besar dari berat!"** dan menolak penyimpanan. Hal ini menjamin nilai berat bersih (`sisaKg`) tidak akan pernah minus.
-9.  Pilih **Tingkat Kesehatan** rumput laut (*Subur*, *Gejala Ice-Ice*, dst).
-10. Klik **"SIMPAN AKTIVITAS"**.
+10. **Pilih Kondisi Kesehatan**: Pilih tingkat kesehatan rumput laut (*Subur*, *Gejala Ice-Ice*, atau *Terserang Penyakit*).
+11. **Simpan Data**: Tekan tombol panjang **"SIMPAN AKTIVITAS"** berwarna biru gelap di bagian paling bawah formulir. Data akan langsung terkirim dan tersimpan di database cloud Firestore.
 
-##### B. Jika Mencatat Transaksi Penjualan Koperasi (Sales):
-1.  Pilih jenis laporan: **PENJUALAN**.
-2.  **Perhatikan Widget Stok Gudang**: Di bagian atas form, aplikasi akan menampilkan widget **"Stok Gudang Saat Ini"** yang dihitung secara dinamis.
-3.  Masukkan **Total Terjual (KG)**:
+![Antarmuka Formulir Pencatatan Hasil Panen](docs/images/laporan_lapangan.png)
+
+##### B. Cara Mencatat Transaksi Penjualan Koperasi (Sales):
+Langkah ini dilakukan khusus oleh Pengurus Koperasi saat melakukan penjualan stok rumput laut dari gudang ke pembeli:
+1.  **Buka Formulir**: Tekan tombol bulat berlogo **( + )** di bagian bawah tengah layar.
+2.  **Pilih Tipe Laporan**: Klik opsi **PENJUALAN** pada pilihan teratas.
+3.  **Periksa Stok Gudang**: Perhatikan kotak widget **"Stok Gudang Saat Ini"** di bagian atas form. Kotak ini menampilkan jumlah total stok riil yang tersimpan di gudang secara real-time.
+4.  **Ketik Volume Penjualan**: Masukkan angka volume rumput laut yang ingin dijual pada kolom **Total Terjual (KG)**.
     *   > [!WARNING]
         > **ATURAN VALIDASI MUTLAK**: Volume penjualan **TIDAK BOLEH** melebihi jumlah stok gudang saat ini. Jika Anda memasukkan angka penjualan yang lebih besar daripada stok riil gudang, sistem akan memblokir transaksi dengan peringatan: **"Gagal menyimpan! Volume penjualan melebihi stok yang ada di gudang."** Hal ini mencegah kebocoran neraca gudang bernilai negatif.
-4.  Masukkan **Harga Jual (Rp/KG)** (misalnya: *7500*).
-5.  Sistem secara otomatis menampilkan total estimasi pendapatan.
-6.  Tulis catatan pembeli (jika ada), lalu klik **"SIMPAN TRANSAKSI"**.
-
-![Antarmuka Formulir Pencatatan Aktivitas Lapangan](docs/images/laporan_lapangan.png)
+5.  **Ketik Harga Satuan**: Masukkan harga jual per kilogram pada kolom **Harga Jual (Rp/KG)** (misalnya: ketik *7500* tanpa titik dan koma).
+6.  **Periksa Total Pendapatan**: Sistem akan secara otomatis menghitung dan menyajikan total perkiraan uang masuk pada baris *Total Estimasi*.
+7.  **Catatan Pembeli**: Tulis nama pembeli atau keterangan tambahan pada kolom Catatan (jika ada).
+8.  **Simpan Transaksi**: Klik tombol panjang **"SIMPAN TRANSAKSI"** berwarna biru gelap di bagian paling bawah. Penjualan akan mengurangi stok gudang secara otomatis dan tercatat pada kas koperasi.
 
 #### 3.2.6. Memantau Pertumbuhan Rumput Laut (Growth)
 Menu **Pantau Hasil** menyajikan statistik pertumbuhan tanaman:
@@ -229,14 +236,20 @@ Menu **Pantau Hasil** menyajikan statistik pertumbuhan tanaman:
 ![Statistik Rata-Rata Pertumbuhan dan Rekomendasi Budidaya](docs/images/growth.png)
 
 #### 3.2.7. Mengelola Arus Kas Keuangan (Finance)
-Menu **Keuangan** mempermudah monitoring arus uang:
-1.  **Saldo Kas Bersih**: Jumlah kas bersih saat ini (Total Pemasukan dikurangi Pengeluaran).
-2.  **Mencatat Transaksi**:
-    *   Klik tombol **( + )** di kanan tengah layar.
-    *   Pilih jenis transaksi: **PEMASUKAN** (Uang masuk) atau **PENGELUARAN** (Uang keluar).
-    *   Ketik **Nominal (Rp)** (misal: *150000* - pemisah ribuan titik akan terformat otomatis). **Aturan Validasi**: Nominal tidak boleh negatif.
-    *   Isi **Keterangan** singkat (misal: *Beli Tali Jangkar Sektor A2*).
-    *   Klik **"SIMPAN TRANSAKSI"**.
+Menu **Keuangan** mempermudah monitoring arus uang masuk dan keluar koperasi agar tidak ada selisih neraca keuangan.
+
+##### LANGKAH-LANGKAH PENCATATAN KEUANGAN:
+
+##### Cara Menginput Transaksi Keuangan Baru:
+1.  **Masuk ke Halaman**: Klik menu **Keuangan** dari bilah navigasi atau bilah menu samping.
+2.  **Periksa Saldo Aktif**: Di bagian atas halaman, Anda dapat melihat informasi saldo bersih yang tersisa pada widget **"Saldo Kas Bersih"** (Pemasukan dikurangi Pengeluaran).
+3.  **Buka Formulir Transaksi**: Klik tombol melayang bulat **( + )** berwarna biru gelap yang terletak di sebelah kanan tengah layar Anda.
+4.  **Pilih Tipe Keuangan**: 
+    *   Pilih opsi **PEMASUKAN** jika Anda mencatat uang masuk (misal: modal awal, dana hibah, pembayaran piutang).
+    *   Pilih opsi **PENGELUARAN** jika Anda mencatat uang keluar (misal: pembelian bibit, solar kapal, perbaikan tali tambak, upah pandego).
+5.  **Isi Jumlah Uang**: Ketik nominal uang pada kolom **Nominal (Rp)** (contoh: ketik *150000*). Aplikasi secara otomatis akan memformat titik pemisah ribuan saat Anda mengetik untuk menghindari kesalahan penulisan angka nol. *Aturan Validasi: Nominal uang tidak boleh bernilai negatif.*
+6.  **Tulis Deskripsi**: Tulis deskripsi singkat pada kolom **Keterangan** agar pengurus tahu tujuan transaksi tersebut (misal: *Beli Tali Jangkar Sektor A2*).
+7.  **Simpan Transaksi**: Klik tombol panjang **"SIMPAN TRANSAKSI"** di bagian bawah form. Kas bersih akan langsung diperbarui secara otomatis.
 
 ![Antarmuka Manajemen Kas Keuangan Mandiri & Koperasi](docs/images/keuangan.png)
 
@@ -249,16 +262,28 @@ Menu **Penyakit** menyajikan pustaka digital penanganan kesehatan rumput laut:
 ![Panduan Deteksi Penyakit Rumput Laut](docs/images/diseases.png)
 
 #### 3.2.9. Manajemen Data & Riwayat (Khusus Pengurus)
-Menu **Kelola Data** memberikan kendali penuh bagi Pengurus untuk menjaga kualitas database:
-1.  **Pencarian & Filter**: Pengurus dapat memfilter aktivitas berdasarkan sektor perairan atau mencari nama anggota tertentu.
-2.  **Mengubah Data (Edit)**:
-    *   Klik tombol **Edit (Ikon Pensil)** pada baris data yang ingin diperbaiki.
-    *   Pada modal popup, Pengurus dapat mengubah data Sektor, Berat, Panjang, Kesehatan, dan Catatan.
-    *   **Aturan Validasi**: Berat dan panjang **tidak boleh bernilai negatif**.
-    *   Klik **Simpan Perubahan**.
-3.  **Menghapus Data (Delete)**:
-    *   Klik tombol **Hapus (Ikon Tong Sampah)** pada baris data yang terbukti salah input.
-    *   Klik **"Ya"** untuk menyetujui penghapusan permanen dari database.
+Menu **Kelola Data** memberikan kendali penuh bagi Pengurus untuk memantau seluruh riwayat aktivitas, memperbaiki kesalahan input data dari petani, serta menghapus data transaksi yang keliru.
+
+##### LANGKAH-LANGKAH OPERASIONAL:
+
+##### A. Cara Mengubah Data Catatan Timbangan (Edit):
+Jika ada petani yang salah memasukkan berat panen, panjang tanaman, atau pilihan sektor, Pengurus dapat memperbaikinya dengan langkah berikut:
+1.  **Cari Catatan**: Buka menu **Kelola Data**. Gunakan kotak pencarian di bagian atas atau klik filter Sektor untuk menemukan baris data yang ingin diubah.
+2.  **Klik Tombol Sunting**: Temukan baris data petani tersebut, lalu klik tombol **Edit** berlambang **Ikon Pensil** berwarna biru/kuning di sebelah kanan baris data. Jendela popup modal ubah data akan muncul.
+3.  **Ubah Nilai Data**: Pada jendela popup tersebut, Pengurus dapat menyesuaikan kolom:
+    *   **Sektor**: Pilih sektor perairan yang benar.
+    *   **Berat (KG)**: Ketik angka berat timbangan yang benar. *Aturan Validasi: Berat tidak boleh bernilai negatif.*
+    *   **Panjang (CM)**: Ketik angka ukuran panjang rumput laut yang benar. *Aturan Validasi: Panjang tidak boleh bernilai negatif.*
+    *   **Tingkat Kesehatan**: Pilih kondisi kesehatan tanaman yang sesuai.
+    *   **Catatan**: Tulis catatan tambahan atau alasan pengeditan (misal: *Koreksi salah input dari Petani Budi*).
+4.  **Simpan Perubahan**: Klik tombol **"Simpan Perubahan"** berwarna biru di bagian bawah popup. Data di database akan diperbarui secara real-time.
+
+##### B. Cara Menghapus Data Catatan Secara Permanen (Delete):
+Jika ada data ganda atau data yang terbukti fiktif dan salah input total:
+1.  **Cari Catatan**: Buka menu **Kelola Data** dan temukan baris catatan timbangan/panen yang ingin dihapus.
+2.  **Klik Tombol Hapus**: Klik tombol **Hapus** berlambang **Ikon Tong Sampah** berwarna merah di sebelah kanan baris data yang dipilih.
+3.  **Konfirmasi Penghapusan**: Aplikasi akan memunculkan kotak dialog konfirmasi sistem: *"Hapus log ini secara permanen?"*.
+4.  **Setujui Penghapusan**: Klik tombol **"Ya"** atau **"Ok"** pada kotak dialog tersebut. Baris data akan terhapus secara permanen dari database cloud Firestore dan tidak dapat dikembalikan.
 
 ![Antarmuka Kelola Catatan Aktivitas Pengurus](docs/images/kelola_data.png)
 
@@ -282,13 +307,27 @@ Halaman **Laporan Rinci** menyajikan lembar kerja terintegrasi yang memetakan ak
 3.  Berkas PDF secara otomatis tersimpan di folder **Penyimpanan Internal / Documents** handphone Anda setelah izin storage disetujui.
 
 #### 3.2.11. Manajemen Anggota Koperasi (Khusus Pengurus)
-Menu **Manajemen Anggota** memberikan kemudahan bagi Pengurus untuk melihat daftar seluruh petani yang terdaftar, menghapus anggota yang tidak aktif, serta mendaftarkan anggota petani baru secara cepat.
+Menu **Manajemen Anggota** memberikan kendali bagi Pengurus untuk mengelola keanggotaan koperasi, mendaftarkan akun petani baru agar bisa login, serta menonaktifkan akun yang sudah tidak aktif.
 
-##### Cara Mendaftarkan Anggota Baru:
-1. Klik tombol melayang **( + )** bergambar ikon tambah pengguna di kanan bawah.
-2. Masukkan **Nama Lengkap**, **Username/No HP**, dan **Password Sementara**.
-3. Pilih peran (**Petani** / **Pengurus**).
-4. Klik **DAFTAR SEKARANG**. Sistem secara otomatis akan mendaftarkan akun di database.
+##### LANGKAH-LANGKAH OPERASIONAL:
+
+##### A. Cara Mendaftarkan Akun Anggota Baru:
+Untuk mendaftarkan petani baru agar mereka memiliki akun login di HP masing-masing:
+1.  **Masuk ke Halaman**: Klik menu **Manajemen Anggota** dari bilah menu samping.
+2.  **Buka Formulir Registrasi**: Klik tombol melayang bulat **( + )** bergambar ikon tambah pengguna berwarna biru gelap di sudut kanan bawah layar Anda.
+3.  **Isi Data Anggota Baru**:
+    *   **Nama Lengkap**: Ketik nama lengkap petani sesuai KTP (contoh: *Budi Santoso*).
+    *   **Username / No. HP**: Ketik nama singkat unik tanpa spasi atau nomor HP aktif (contoh: *budi123* atau *08123456789*). Username inilah yang akan digunakan petani untuk login.
+    *   **Password Sementara**: Masukkan kata sandi sementara minimal 6 karakter (contoh: *123456*). Berikan sandi ini ke petani bersangkutan agar dapat login pertama kali.
+    *   **Pilih Peran**: Klik tombol **Petani** jika pendaftar adalah pembudidaya tambak, atau klik tombol **Pengurus** jika pendaftar adalah koordinator/admin koperasi.
+4.  **Daftarkan Akun**: Klik tombol panjang **"DAFTARKAN SEKARANG"** di bagian paling bawah. Akun langsung aktif secara real-time dan terdaftar di database Firestore.
+
+##### B. Cara Menghapus Akun Anggota (Delete Member):
+Jika ada anggota yang mengundurkan diri dari keanggotaan koperasi:
+1.  **Cari Anggota**: Masuk ke menu **Manajemen Anggota** dan cari nama anggota yang bersangkutan.
+2.  **Klik Tombol Hapus**: Klik tombol **Hapus** berlambang **Ikon Tong Sampah** berwarna merah di sebelah kanan nama anggota.
+3.  **Konfirmasi Penghapusan**: Jendela konfirmasi akan muncul pada layar: *"Hapus [Nama Anggota] dari koperasi?"*.
+4.  **Setujui Penghapusan**: Klik tombol **"Ya"** atau **"Ok"** pada kotak dialog. Akun anggota tersebut akan dihapus secara permanen dari database sistem koperasi.
 
 ![Manajemen Anggota Koperasi](docs/images/manajemen_anggota.png)
 
