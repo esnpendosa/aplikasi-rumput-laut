@@ -86,7 +86,9 @@ export const exportToExcelDetailed = (data = [], filename = 'Laporan_Kopdes.xlsx
     const isHarvest = log.logType !== 'Sales';
     const isSewa = log.tambakType !== 'Petani';
     const rawDate = log.createdAt?.toDate ? log.createdAt.toDate() : (log.createdAt instanceof Date ? log.createdAt : new Date());
-    const tgl = `${rawDate.getDate()} -`;
+    const tgl = `${rawDate.getDate()}`;
+    const shortMonths = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+    const tglBln = `${rawDate.getDate()}-${shortMonths[rawDate.getMonth()]}`;
     const sisa = log.calcSisa || 0;
 
     return [
@@ -104,22 +106,22 @@ export const exportToExcelDetailed = (data = [], filename = 'Laporan_Kopdes.xlsx
       isHarvest ? log.calcRunningTotal : '',
       isHarvest ? (sisa * 5000) : '',
       isHarvest ? log.calcTagP : '',
-      isHarvest ? tgl : '',
+      isHarvest ? tglBln : '',
       isHarvest ? log.calcTagP : '',
       '-',
       isHarvest ? log.calcTagK : '',
-      isHarvest ? tgl : '',
+      isHarvest ? tglBln : '',
       isHarvest ? log.calcTagK : '',
       '-',
       isHarvest ? log.calcPandego : '',
-      isHarvest ? tgl : '',
+      isHarvest ? tglBln : '',
       isHarvest ? log.calcPandego : '',
       '-',
-      !isHarvest ? tgl : '',
+      !isHarvest ? tglBln : '',
       !isHarvest ? (log.salesKg || 0) : '',
       !isHarvest ? (log.salesPrice || 0) : '',
       !isHarvest ? ((log.salesKg || 0) * (log.salesPrice || 0)) : '',
-      tgl,
+      tglBln,
       log.calcRunningStock || 0,
       (log.calcRunningStock || 0) * 5000
     ];
@@ -198,18 +200,20 @@ export const exportToPDFDetailed = (data = [], filename = 'Laporan_Detailed.pdf'
       const isHarvest = log.logType !== 'Sales';
       const isSewa = log.tambakType !== 'Petani';
       const rawDate = log.createdAt?.toDate ? log.createdAt.toDate() : (log.createdAt instanceof Date ? log.createdAt : new Date());
-      const tgl = `${rawDate.getDate()} -`;
+      const tgl = `${rawDate.getDate()}`;
+      const shortMonths = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+      const tglBln = `${rawDate.getDate()}-${shortMonths[rawDate.getMonth()]}`;
       
       return [
         i + 1, tgl, log.userName || '-', log.sector || '-', log.pandego || '-',
         isHarvest && isSewa ? log.sak : '', isHarvest && isSewa ? log.weight : '', isHarvest && isSewa ? log.potongan : '', isHarvest && isSewa ? log.calcSisa : '',
         isHarvest && !isSewa ? log.sak : '', isHarvest && !isSewa ? log.weight : '', isHarvest && !isSewa ? log.potongan : '', isHarvest && !isSewa ? log.calcSisa : '',
         isHarvest ? log.calcSisa : '', '5.000', isHarvest ? log.calcRunningTotal : '', isHarvest ? rp(log.calcSisa * 5000) : '',
-        isHarvest ? rp(log.calcTagP) : '', tgl, isHarvest ? rp(log.calcTagP) : '', '-',
-        isHarvest ? rp(log.calcTagK) : '', tgl, isHarvest ? rp(log.calcTagK) : '', '-',
-        isHarvest ? rp(log.calcPandego) : '', tgl, isHarvest ? rp(log.calcPandego) : '', '-',
-        !isHarvest ? tgl : '', !isHarvest ? log.salesKg : '', !isHarvest ? log.salesPrice : '', !isHarvest ? rp(log.salesKg * log.salesPrice) : '',
-        tgl, log.calcRunningStock, rp(log.calcRunningStock * 5000)
+        isHarvest ? rp(log.calcTagP) : '', tglBln, isHarvest ? rp(log.calcTagP) : '', '-',
+        isHarvest ? rp(log.calcTagK) : '', tglBln, isHarvest ? rp(log.calcTagK) : '', '-',
+        isHarvest ? rp(log.calcPandego) : '', tglBln, isHarvest ? rp(log.calcPandego) : '', '-',
+        !isHarvest ? tglBln : '', !isHarvest ? log.salesKg : '', !isHarvest ? log.salesPrice : '', !isHarvest ? rp(log.salesKg * log.salesPrice) : '',
+        tglBln, log.calcRunningStock, rp(log.calcRunningStock * 5000)
       ];
     });
 

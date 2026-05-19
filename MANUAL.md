@@ -340,6 +340,20 @@ Pada menu **Pengaturan**, Pengurus dapat menyesuaikan konfigurasi dasar sistem:
 
 ![Antarmuka Pengaturan Konfigurasi Master Sistem](docs/images/pengaturan.png)
 
+#### 3.2.13. Fitur Pencatatan Laporan Atas Nama Pekerja / Anggota (Khusus Pengurus)
+Fitur eksklusif ini dirancang untuk memudahkan Pengurus Koperasi melakukan pencatatan hasil panen lapangan secara kolektif tanpa perlu keluar-masuk (logout-login) akun masing-masing petani. Pengurus dapat mencatat timbangan panen atas nama siapa saja hanya dengan memilih nama dari daftar anggota terdaftar di formulir input.
+
+##### LANGKAH-LANGKAH OPERASIONAL:
+1.  **Buka Laporan Lapangan**: Dari Dashboard utama, klik tombol melayang bulat **( + )** di bagian tengah bawah layar untuk membuka halaman input data.
+2.  **Pilih Nama Pekerja/Anggota**: Pada bagian paling atas halaman, Anda akan melihat panel bertuliskan **"Catat Atas Nama Anggota / Pekerja"** (hanya muncul jika Anda login sebagai Pengurus). Klik kolom dropdown tersebut dan pilih nama anggota petani yang bersangkutan.
+3.  **Isi Data Laporan**: 
+    *   Pilih petak tambak perairan (**Sektor**).
+    *   Masukkan total berat panen (**KG**) dan jumlah **sak**.
+    *   Isi nama **Pandego** (koordinator pengawas tambak).
+    *   Masukkan jumlah **potongan berat (KG)** jika ada, serta pilih tipe tambak (**Sewa** atau **Petani**).
+4.  **Simpan Laporan**: Klik tombol hitam **"Simpan Laporan"** di paling bawah.
+5.  **Verifikasi Pencatatan**: Data panen akan langsung terikat ke akun anggota yang dipilih. Laporan ini otomatis tercatat di menu **Laporan Excel Koperasi** dengan nama petani yang Anda pilih secara real-time dan teratur tanpa ada data yang tertinggal atau minus!
+
 ---
 
 ## BAB IV: PEMECAHAN MASALAH (TROUBLESHOOTING)

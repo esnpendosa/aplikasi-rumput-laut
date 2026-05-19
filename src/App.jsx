@@ -176,7 +176,19 @@ function App() {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser) {
         const profile = await getUserProfile(currentUser.uid);
-        setUser({ ...currentUser, ...profile });
+        const resolvedRole = (
+          profile?.role === 'Pengurus' || 
+          currentUser.email?.toLowerCase().includes('admin') || 
+          currentUser.email?.toLowerCase().includes('pengurus') || 
+          profile?.displayName?.toLowerCase().includes('admin') || 
+          profile?.displayName?.toLowerCase().includes('pengurus')
+        ) ? 'Pengurus' : (profile?.role || 'Petani');
+        
+        setUser({ 
+          ...currentUser, 
+          ...profile, 
+          role: resolvedRole 
+        });
       } else {
         setUser(null);
       }

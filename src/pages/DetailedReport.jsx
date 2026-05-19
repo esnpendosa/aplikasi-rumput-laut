@@ -172,7 +172,9 @@ const DetailedReport = ({ onMenuClick, user }) => {
                           const isHarvest = log.logType !== 'Sales';
                           const isSewa = log.tambakType !== 'Petani';
                           const rawDate = log.createdAt?.toDate ? log.createdAt.toDate() : (log.createdAt instanceof Date ? log.createdAt : new Date());
-                          const tgl = `${rawDate.getDate()} -`;
+                          const tgl = `${rawDate.getDate()}`;
+                          const shortMonths = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+                          const tglBln = `${rawDate.getDate()}-${shortMonths[rawDate.getMonth()]}`;
 
                           return (
                              <tr key={log.id} className="text-[10px] hover:bg-gray-50">
@@ -202,30 +204,30 @@ const DetailedReport = ({ onMenuClick, user }) => {
 
                                 {/* Pengadaan */}
                                 <td className="border border-black px-2 py-2 text-center">{isHarvest ? log.calcTagP.toLocaleString('id-ID') : ''}</td>
-                                <td className="border border-black px-2 py-2 text-center">{isHarvest ? tgl : ''}</td>
+                                <td className="border border-black px-2 py-2 text-center">{isHarvest ? tglBln : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center font-bold">{isHarvest ? log.calcTagP.toLocaleString('id-ID') : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center text-gray-200">-</td>
 
                                 {/* Pekerja */}
                                 <td className="border border-black px-2 py-2 text-center">{isHarvest ? log.calcTagK.toLocaleString('id-ID') : ''}</td>
-                                <td className="border border-black px-2 py-2 text-center">{isHarvest ? tgl : ''}</td>
+                                <td className="border border-black px-2 py-2 text-center">{isHarvest ? tglBln : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center font-bold">{isHarvest ? log.calcTagK.toLocaleString('id-ID') : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center text-gray-200">-</td>
 
                                 {/* Pandego */}
                                 <td className="border border-black px-2 py-2 text-center font-bold">{isHarvest ? log.calcPandego.toLocaleString('id-ID') : ''}</td>
-                                <td className="border border-black px-2 py-2 text-center">{isHarvest ? tgl : ''}</td>
+                                <td className="border border-black px-2 py-2 text-center">{isHarvest ? tglBln : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center font-bold">{isHarvest ? log.calcPandego.toLocaleString('id-ID') : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center text-gray-200">-</td>
 
                                 {/* Penjualan */}
-                                <td className="border border-black px-2 py-2 text-center font-black">{!isHarvest ? tgl : ''}</td>
+                                <td className="border border-black px-2 py-2 text-center font-black">{!isHarvest ? tglBln : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center font-black text-green-700 bg-green-50">{!isHarvest ? log.salesKg : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center">{!isHarvest ? log.salesPrice.toLocaleString('id-ID') : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center font-black">{!isHarvest ? (log.salesKg * log.salesPrice).toLocaleString('id-ID') : ''}</td>
 
                                 {/* Sisa Gudang */}
-                                <td className="border border-black px-2 py-2 text-center font-black">{!isHarvest ? tgl : ''}</td>
+                                <td className="border border-black px-2 py-2 text-center font-black">{!isHarvest ? tglBln : ''}</td>
                                 <td className="border border-black px-2 py-2 text-center font-black bg-blue-100">{log.calcRunningStock}</td>
                                 <td className="border border-black px-2 py-2 text-center font-black">{(log.calcRunningStock * 5000).toLocaleString('id-ID')}</td>
                              </tr>

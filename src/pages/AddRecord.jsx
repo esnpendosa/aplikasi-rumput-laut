@@ -27,7 +27,57 @@ const AddRecord = () => {
     notes: ''
   });
 
+  const [usersList, setUsersList] = useState([]);
+  const [selectedUser, setSelectedUser] = useState({ uid: '', displayName: '' });
+  const [isAdmin, setIsAdmin] = useState(false);
+
   useEffect(() => {
+    const checkRoleAndUsers = async () => {
+      if (auth.currentUser) {
+        // Fetch current user doc
+        const userDoc = await getDoc(doc(db, "users", auth.currentUser.uid));
+        let isPengurus = auth.currentUser.email?.toLowerCase().includes('admin') ||
+                         auth.currentUser.email?.toLowerCase().includes('pengurus');
+        let currentDisplayName = auth.currentUser.displayName || 'Petani';
+
+        if (userDoc.exists()) {
+          const uData = userDoc.data();
+          currentDisplayName = uData.displayName || currentDisplayName;
+          isPengurus = isPengurus || 
+                       uData.role === 'Pengurus' ||
+                       currentDisplayName.toLowerCase().includes('admin') ||
+                       currentDisplayName.toLowerCase().includes('pengurus');
+        }
+
+        setIsAdmin(isPengurus);
+        setSelectedUser({
+          uid: auth.currentUser.uid,
+          displayName: currentDisplayName
+        });
+
+        // Fetch all users for dropdown
+        const qUsers = query(collection(db, "users"));
+        const unsubscribeUsers = onSnapshot(qUsers, (snapshot) => {
+          const list = [];
+          snapshot.forEach(docSnap => {
+            const data = docSnap.data();
+            list.push({
+              uid: docSnap.id,
+              displayName: data.displayName || data.email?.split('@')[0] || 'Tanpa Nama'
+            });
+          });
+          // Sort by display name alphabetically
+          list.sort((a, b) => a.displayName.localeCompare(b.displayName));
+          setUsersList(list);
+        });
+
+        return unsubscribeUsers;
+      }
+    };
+
+    let unsubUsersPromise = checkRoleAndUsers();
+    
+    // Config fetch
     const fetchConfig = async () => {
       const docRef = doc(db, "app_config", "master_data");
       const docSnap = await getDoc(docRef);
@@ -45,6 +95,10 @@ const AddRecord = () => {
       }
     };
     fetchConfig();
+
+    return () => {
+      unsubUsersPromise.then(unsub => unsub && unsub());
+    };
   }, []);
 
   useEffect(() => {
@@ -113,12 +167,12 @@ const AddRecord = () => {
     }
     setLoading(true);
     try {
-      const userDoc = await getDoc(doc(db, "users", auth.currentUser.uid));
-      const realName = userDoc.exists() ? userDoc.data().displayName : (auth.currentUser.displayName || 'Petani');
+      const targetUserId = selectedUser.uid || auth.currentUser.uid;
+      const targetUserName = selectedUser.displayName || 'Petani';
 
       await addDoc(collection(db, "growth_logs"), {
-        userId: auth.currentUser.uid,
-        userName: realName,
+        userId: targetUserId,
+        userName: targetUserName,
         activity: activity,
         sector: selectedSector,
         logType: formData.logType,
@@ -162,6 +216,44 @@ const AddRecord = () => {
           <h2 className="display-large text-[#001e2c]">Input Data</h2>
           <p className="body-large text-gray-400">Catat setiap aktivitas budidaya dengan teliti.</p>
         </div>
+
+        {/* Worker selection (Aktivitas Atas Nama) */}
+        {isAdmin ? (
+          <div className="mb-8 bg-blue-50/30 p-6 rounded-[28px] border border-blue-100/50">
+            <label className="label-medium text-[#006492] block mb-3 font-black uppercase tracking-widest text-[10px]">
+              Catat Atas Nama Anggota / Pekerja
+            </label>
+            <div className="flex items-center gap-4 bg-white rounded-2xl px-5 py-4 border border-gray-100 shadow-sm focus-within:border-[#006492] transition-all">
+              <span className="material-symbols-outlined text-[#006492]">person</span>
+              <select
+                className="w-full bg-transparent border-none outline-none font-bold text-[#001e2c] text-sm"
+                value={selectedUser.uid}
+                onChange={(e) => {
+                  const u = usersList.find(x => x.uid === e.target.value);
+                  if (u) {
+                    setSelectedUser(u);
+                  }
+                }}
+              >
+                {usersList.map(u => (
+                  <option key={u.uid} value={u.uid}>{u.displayName.toUpperCase()}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        ) : (
+          <div className="mb-8 bg-gray-50/50 p-5 rounded-2xl border border-gray-100/50 flex items-center gap-4">
+            <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-[#001e2c]">
+              <span className="material-symbols-outlined !text-xl">person</span>
+            </div>
+            <div>
+              <label className="label-medium text-gray-400 block mb-0.5 uppercase tracking-widest text-[9px]">
+                Mencatat Atas Nama Anda
+              </label>
+              <p className="font-bold text-[#001e2c] text-sm">{selectedUser.displayName}</p>
+            </div>
+          </div>
+        )}
 
         {/* Plot/Sector Selection */}
         <div className="mb-8">
